@@ -10,7 +10,7 @@
                 <h5 class="card-title">{{ product.name }}</h5>
                 <p class="card-text text-muted small">{{ product.description }}</p>
                 <div class="mt-auto">
-                    <p class="fw-bold fs-5 mb-2">${{ "%.2f"|format(product.price) }}</p>
+                    <p class="fw-bold fs-5 mb-2">₹{{ "%.2f"|format(product.price) }}</p>
                     <p class="small text-secondary mb-2">In Stock: {{ product.stock }}</p>
                     {% if product.stock > 0 %}
                     <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">

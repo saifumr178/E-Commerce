@@ -1,6 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from datetime import datetime
+from uuid import uuid4
 
 db = SQLAlchemy()
 
@@ -22,4 +23,14 @@ class Order(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     total_amount = db.Column(db.Float, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Payment(db.Model):
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid4()))
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    stripe_session_id = db.Column(db.String(255), unique=True)
+    cart_json = db.Column(db.Text, nullable=False)
+    amount_paise = db.Column(db.Integer, nullable=False)
+    status = db.Column(db.String(20), nullable=False, default='pending')
+    order_id = db.Column(db.Integer, db.ForeignKey('order.id'))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
